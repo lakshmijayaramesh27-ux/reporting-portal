@@ -1,0 +1,507 @@
+{
+  "nextIdNumber": 1021,
+  "users": [],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "incidentId": "INC-2026-1020",
+      "title": "New High Severity Phishing Report",
+      "message": "INC-2026-1020 — Credential Harvesting Email Targeting Finance reported.",
+      "severity": "High",
+      "read": false,
+      "createdAt": "2026-12-28T09:15:00.000Z"
+    },
+    {
+      "id": "notif-2",
+      "incidentId": "INC-2026-1019",
+      "title": "Critical Malware Under Investigation",
+      "message": "INC-2026-1019 — Ransomware Payload Detected on Endpoint WS-FIN-042.",
+      "severity": "Critical",
+      "read": false,
+      "createdAt": "2026-12-28T07:55:00.000Z"
+    },
+    {
+      "id": "notif-3",
+      "incidentId": "INC-2026-1018",
+      "title": "Critical Unauthorized Access Alert",
+      "message": "INC-2026-1018 — Impossible-Travel Admin Login via Corporate VPN.",
+      "severity": "Critical",
+      "read": false,
+      "createdAt": "2026-12-27T21:10:00.000Z"
+    },
+    {
+      "id": "notif-4",
+      "incidentId": "INC-2026-1017",
+      "title": "Data Breach Escalated to SOC Lead",
+      "message": "INC-2026-1017 — Customer Billing Archive Exposed via Misconfigured S3.",
+      "severity": "Critical",
+      "read": true,
+      "createdAt": "2026-12-27T15:00:00.000Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "id": "act-1",
+      "incidentId": "INC-2026-1020",
+      "action": "Incident reported by Neha Sharma (High · Phishing Attack)",
+      "actor": "Neha Sharma",
+      "at": "2026-12-28T09:15:00.000Z"
+    },
+    {
+      "id": "act-2",
+      "incidentId": "INC-2026-1019",
+      "action": "Investigation note added & host WS-FIN-042 isolated from VLAN",
+      "actor": "Rohan Verma",
+      "at": "2026-12-28T08:25:00.000Z"
+    },
+    {
+      "id": "act-3",
+      "incidentId": "INC-2026-1018",
+      "action": "Incident reported by Siddharth Menon (Critical · Unauthorized Access)",
+      "actor": "Siddharth Menon",
+      "at": "2026-12-27T21:10:00.000Z"
+    },
+    {
+      "id": "act-4",
+      "incidentId": "INC-2026-1017",
+      "action": "Status changed from Reported to Under Investigation",
+      "actor": "SOC Tier 3 Lead",
+      "at": "2026-12-27T15:00:00.000Z"
+    },
+    {
+      "id": "act-5",
+      "incidentId": "INC-2026-1012",
+      "action": "Status changed to Resolved after EDR remediation scan",
+      "actor": "Kavya Nair",
+      "at": "2026-12-25T16:40:00.000Z"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-2026-1020",
+      "reporter": "Neha Sharma",
+      "email": "neha.sharma@company.com",
+      "title": "Credential Harvesting Email Targeting Finance",
+      "category": "Phishing Attack",
+      "description": "Seven finance employees received an urgent spoofed HR email requesting SSO re-verification to view year-end bonus statements. The embedded link redirects to a lookalike login portal hosted on a newly registered domain.",
+      "dateTime": "2026-12-28T09:15",
+      "system": "Corporate Mail Server",
+      "severity": "High",
+      "evidence": "finance_phish_headers.eml",
+      "status": "Reported",
+      "assignedTo": "Unassigned",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-28T09:15:00.000Z",
+      "history": [
+        { "action": "Incident reported by Neha Sharma", "at": "2026-12-28T09:15:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1019",
+      "reporter": "Rohan Verma",
+      "email": "rohan.verma@company.com",
+      "title": "Ransomware Payload Detected on Endpoint",
+      "category": "Malware Attack",
+      "description": "Endpoint detection quarantined an obfuscated PowerShell dropper spawned from a macro-enabled vendor invoice. Telemetry showed rapid enumeration attempts against mapped SMB shares before isolation.",
+      "dateTime": "2026-12-28T07:45",
+      "system": "WS-FIN-042",
+      "severity": "Critical",
+      "evidence": "edr_alert_ws042.pdf",
+      "status": "Under Investigation",
+      "assignedTo": "Aarav Mehta (SOC L3)",
+      "investigationNotes": [
+        { "text": "Workstation isolated from corporate VLAN; memory dump captured for malware analysis.", "author": "Aarav Mehta", "at": "2026-12-28T08:25:00.000Z" }
+      ],
+      "updatedAt": "2026-12-28T08:25:00.000Z",
+      "history": [
+        { "action": "Incident reported by Rohan Verma", "at": "2026-12-28T07:45:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-28T07:55:00.000Z" },
+        { "action": "Assigned to Aarav Mehta (SOC L3)", "at": "2026-12-28T08:25:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1018",
+      "reporter": "Siddharth Menon",
+      "email": "s.menon@company.com",
+      "title": "Impossible-Travel Admin Login via VPN",
+      "category": "Unauthorized Access",
+      "description": "SIEM correlation flagged a privileged contractor VPN login from Eastern Europe 18 minutes after a valid session from Bengaluru. Repeated MFA push prompts were detected immediately prior to approval.",
+      "dateTime": "2026-12-27T21:10",
+      "system": "Corporate VPN Gateway",
+      "severity": "Critical",
+      "evidence": "vpn_impossible_travel.csv",
+      "status": "Reported",
+      "assignedTo": "Priya Menon (IAM)",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-27T21:10:00.000Z",
+      "history": [
+        { "action": "Incident reported by Siddharth Menon", "at": "2026-12-27T21:10:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1017",
+      "reporter": "Ananya Iyer",
+      "email": "ananya.iyer@company.com",
+      "title": "Customer Billing Archive Exposed on Cloud Bucket",
+      "category": "Data Breach",
+      "description": "Cloud security posture scanner discovered an automated nightly billing archive stored in a staging S3 bucket with public ACL enabled. Access logs show 14 external GET requests before remediation began.",
+      "dateTime": "2026-12-27T14:30",
+      "system": "AWS S3 Billing Staging",
+      "severity": "Critical",
+      "evidence": "s3_acl_audit.json",
+      "status": "Under Investigation",
+      "assignedTo": "Vikram Rao (Cloud Sec)",
+      "investigationNotes": [
+        { "text": "Public access blocked immediately; correlating requester IPs with threat intelligence feeds.", "author": "Vikram Rao", "at": "2026-12-27T15:20:00.000Z" }
+      ],
+      "updatedAt": "2026-12-27T15:20:00.000Z",
+      "history": [
+        { "action": "Incident reported by Ananya Iyer", "at": "2026-12-27T14:30:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-27T15:00:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1016",
+      "reporter": "Divya Krishnan",
+      "email": "divya.k@company.com",
+      "title": "Fake IT Helpdesk MFA Reset Campaign",
+      "category": "Phishing Attack",
+      "description": "Employees in Sales reported receiving Teams messages and emails posing as IT Support offering an urgent authenticator upgrade link. Three users opened the page but exited before entering tokens.",
+      "dateTime": "2026-12-27T10:05",
+      "system": "Microsoft 365 & Teams",
+      "severity": "Medium",
+      "evidence": "it_helpdesk_phish.png",
+      "status": "Reported",
+      "assignedTo": "Unassigned",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-27T10:05:00.000Z",
+      "history": [
+        { "action": "Incident reported by Divya Krishnan", "at": "2026-12-27T10:05:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1015",
+      "reporter": "Meera Joshi",
+      "email": "meera.joshi@company.com",
+      "title": "DDoS Traffic Surge on Customer API Gateway",
+      "category": "Network Security Issue",
+      "description": "Edge firewall observed a 6.4x spike in HTTP/2 flood requests targeting public authentication endpoints from distributed botnet ASNs. WAF rate-limiting absorbed most load with elevated latency.",
+      "dateTime": "2026-12-26T18:20",
+      "system": "Edge WAF / API Gateway",
+      "severity": "High",
+      "evidence": "waf_surge_metrics.csv",
+      "status": "Under Investigation",
+      "assignedTo": "Karan Patel (NetSec)",
+      "investigationNotes": [
+        { "text": "Bot-score challenge threshold raised to mitigate remaining rotating proxy subnets.", "author": "Karan Patel", "at": "2026-12-26T19:05:00.000Z" }
+      ],
+      "updatedAt": "2026-12-26T19:05:00.000Z",
+      "history": [
+        { "action": "Incident reported by Meera Joshi", "at": "2026-12-26T18:20:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-26T18:40:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1014",
+      "reporter": "Karan Patel",
+      "email": "karan.patel@company.com",
+      "title": "Credential Stuffing Against SSO Portal",
+      "category": "Password Attack",
+      "description": "Identity telemetry recorded 1,240 failed login attempts against employee SSO accounts using leaked username/password pairs over a 25-minute window. Smart lockout prevented unauthorized access.",
+      "dateTime": "2026-12-26T11:40",
+      "system": "Internal SSO Portal",
+      "severity": "High",
+      "evidence": "sso_stuffing_logs.log",
+      "status": "Reported",
+      "assignedTo": "Unassigned",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-26T11:40:00.000Z",
+      "history": [
+        { "action": "Incident reported by Karan Patel", "at": "2026-12-26T11:40:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1013",
+      "reporter": "Sanjay Kulkarni",
+      "email": "sanjay.k@company.com",
+      "title": "Privilege Escalation Attempt on Dev Database",
+      "category": "Unauthorized Access",
+      "description": "Audit logs on the PostgreSQL staging cluster captured repeated unauthorized ALTER ROLE and SUPERUSER commands originating from a service account normally restricted to read-only queries.",
+      "dateTime": "2026-12-25T19:00",
+      "system": "PG-STAGING-CLUSTER-02",
+      "severity": "High",
+      "evidence": "pg_audit_priv_esc.txt",
+      "status": "Under Investigation",
+      "assignedTo": "Priya Menon (IAM)",
+      "investigationNotes": [
+        { "text": "Service account credentials rotated; reviewing recent CI/CD pipeline deployments.", "author": "Priya Menon", "at": "2026-12-25T20:10:00.000Z" }
+      ],
+      "updatedAt": "2026-12-25T20:10:00.000Z",
+      "history": [
+        { "action": "Incident reported by Sanjay Kulkarni", "at": "2026-12-25T19:00:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-25T19:35:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1012",
+      "reporter": "Kavya Nair",
+      "email": "kavya.nair@company.com",
+      "title": "Trojanized Vendor PDF Utility Removed",
+      "category": "Malware Attack",
+      "description": "A marketing analyst installed an unsigned PDF merge tool bundled with a credential-stealing Trojan. Antivirus flagged outbound beaconing; the machine was wiped and re-imaged cleanly.",
+      "dateTime": "2026-12-25T13:15",
+      "system": "LT-MKT-114",
+      "severity": "High",
+      "evidence": "av_remediation_report.pdf",
+      "status": "Resolved",
+      "assignedTo": "Aarav Mehta (SOC L3)",
+      "investigationNotes": [
+        { "text": "Endpoint re-imaged, browser tokens revoked, and domain blocked in DNS filter.", "author": "Aarav Mehta", "at": "2026-12-25T16:40:00.000Z" }
+      ],
+      "updatedAt": "2026-12-25T16:40:00.000Z",
+      "history": [
+        { "action": "Incident reported by Kavya Nair", "at": "2026-12-25T13:15:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-25T13:50:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-25T16:40:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1011",
+      "reporter": "Rahul Deshmukh",
+      "email": "rahul.d@company.com",
+      "title": "Executive Impersonation Wire Request Email",
+      "category": "Phishing Attack",
+      "description": "Accounts payable received a spoofed CEO email requesting an urgent wire transfer to a new overseas supplier. Mail gateway DMARC rules quarantined subsequent messages from the sender IP.",
+      "dateTime": "2026-12-25T09:30",
+      "system": "Accounts Payable Mail Queue",
+      "severity": "Medium",
+      "evidence": "bec_spoof_sample.eml",
+      "status": "Resolved",
+      "assignedTo": "Neha Sharma (Email Sec)",
+      "investigationNotes": [
+        { "text": "Sender domain added to tenant blocklist and DMARC p=reject rule verified.", "author": "Neha Sharma", "at": "2026-12-25T12:15:00.000Z" }
+      ],
+      "updatedAt": "2026-12-25T12:15:00.000Z",
+      "history": [
+        { "action": "Incident reported by Rahul Deshmukh", "at": "2026-12-25T09:30:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-25T12:15:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1010",
+      "reporter": "Shreya Ghosh",
+      "email": "shreya.g@company.com",
+      "title": "Internal HR Spreadsheet Shared Externally",
+      "category": "Data Breach",
+      "description": "A compensation planning sheet containing masked employee IDs and department totals was inadvertently shared with an external vendor email via cloud drive link before DLP revoked permissions.",
+      "dateTime": "2026-12-24T16:45",
+      "system": "Corporate Cloud Drive",
+      "severity": "Medium",
+      "evidence": "dlp_share_revoke.json",
+      "status": "Resolved",
+      "assignedTo": "Vikram Rao (Cloud Sec)",
+      "investigationNotes": [
+        { "text": "External share link revoked; vendor confirmed deletion in writing.", "author": "Vikram Rao", "at": "2026-12-24T18:30:00.000Z" }
+      ],
+      "updatedAt": "2026-12-24T18:30:00.000Z",
+      "history": [
+        { "action": "Incident reported by Shreya Ghosh", "at": "2026-12-24T16:45:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-24T18:30:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1009",
+      "reporter": "Amitabh Rao",
+      "email": "amitabh.rao@company.com",
+      "title": "Abnormal Outbound DNS Tunneling Spike",
+      "category": "Network Security Issue",
+      "description": "Passive DNS monitoring flagged high-entropy TXT record lookups from the lab VLAN segment at steady 30-second intervals. Initial triage awaits device ownership verification.",
+      "dateTime": "2026-12-24T11:20",
+      "system": "Core DNS / Lab VLAN 14",
+      "severity": "Medium",
+      "evidence": "dns_entropy_capture.pcap",
+      "status": "Reported",
+      "assignedTo": "Unassigned",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-24T11:20:00.000Z",
+      "history": [
+        { "action": "Incident reported by Amitabh Rao", "at": "2026-12-24T11:20:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1008",
+      "reporter": "Manish Tiwari",
+      "email": "manish.t@company.com",
+      "title": "Orphaned Former-Employee API Key Active",
+      "category": "Unauthorized Access",
+      "description": "Secret scanning identified an active legacy analytics API token belonging to an offboarded contractor still polling production read replicas weekly.",
+      "dateTime": "2026-12-23T17:10",
+      "system": "Analytics API Gateway",
+      "severity": "Medium",
+      "evidence": "api_key_usage_audit.csv",
+      "status": "Under Investigation",
+      "assignedTo": "Priya Menon (IAM)",
+      "investigationNotes": [
+        { "text": "Token throttled; verifying which dashboard integration still references this key.", "author": "Priya Menon", "at": "2026-12-23T18:00:00.000Z" }
+      ],
+      "updatedAt": "2026-12-23T18:00:00.000Z",
+      "history": [
+        { "action": "Incident reported by Manish Tiwari", "at": "2026-12-23T17:10:00.000Z" },
+        { "action": "Status changed to Under Investigation", "at": "2026-12-23T17:45:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1007",
+      "reporter": "Tanya Kapoor",
+      "email": "tanya.kapoor@company.com",
+      "title": "SSH Brute Force Attempts on Bastion Host",
+      "category": "Password Attack",
+      "description": "Fail2ban triggered alerts after 620 failed root SSH login attempts hit the external bastion jump host from three cloud IP ranges. Key-only auth prevented breach and IPs were permanently banned.",
+      "dateTime": "2026-12-23T09:50",
+      "system": "Linux Bastion Host BAST-01",
+      "severity": "Medium",
+      "evidence": "auth_log_bast01.txt",
+      "status": "Resolved",
+      "assignedTo": "Karan Patel (NetSec)",
+      "investigationNotes": [
+        { "text": "Firewall geo-rules tightened and offending CIDRs added to drop list.", "author": "Karan Patel", "at": "2026-12-23T11:30:00.000Z" }
+      ],
+      "updatedAt": "2026-12-23T11:30:00.000Z",
+      "history": [
+        { "action": "Incident reported by Tanya Kapoor", "at": "2026-12-23T09:50:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-23T11:30:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1006",
+      "reporter": "Ishita Bose",
+      "email": "ishita.bose@company.com",
+      "title": "Courier SMS Smishing Link Reported",
+      "category": "Phishing Attack",
+      "description": "Multiple staff received SMS alerts claiming an undelivered holiday parcel required a card verification fee. Users reported the message before opening the shortened link.",
+      "dateTime": "2026-12-22T15:05",
+      "system": "Corporate Mobile Fleet",
+      "severity": "Low",
+      "evidence": "smishing_sms_capture.png",
+      "status": "Resolved",
+      "assignedTo": "Neha Sharma (Email Sec)",
+      "investigationNotes": [
+        { "text": "Shortened URL reported to registrar and security advisory sent on Slack.", "author": "Neha Sharma", "at": "2026-12-22T16:20:00.000Z" }
+      ],
+      "updatedAt": "2026-12-22T16:20:00.000Z",
+      "history": [
+        { "action": "Incident reported by Ishita Bose", "at": "2026-12-22T15:05:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-22T16:20:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1005",
+      "reporter": "Pooja Gupta",
+      "email": "pooja.gupta@company.com",
+      "title": "Adware Browser Extension Flagged",
+      "category": "Malware Attack",
+      "description": "An unapproved coupon-finder Chrome extension began injecting redirect popups on a sales laptop. Endpoint policy removed the extension and reset browser sync profiles.",
+      "dateTime": "2026-12-22T10:25",
+      "system": "LT-SLS-209",
+      "severity": "Medium",
+      "evidence": "extension_manifest.json",
+      "status": "Resolved",
+      "assignedTo": "Aarav Mehta (SOC L3)",
+      "investigationNotes": [
+        { "text": "Extension ID blacklisted org-wide via Chrome Enterprise policy.", "author": "Aarav Mehta", "at": "2026-12-22T12:00:00.000Z" }
+      ],
+      "updatedAt": "2026-12-22T12:00:00.000Z",
+      "history": [
+        { "action": "Incident reported by Pooja Gupta", "at": "2026-12-22T10:25:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-22T12:00:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1004",
+      "reporter": "Nikhil Joshi",
+      "email": "nikhil.joshi@company.com",
+      "title": "Badge Tailgating Attempt at Server Annex",
+      "category": "Unauthorized Access",
+      "description": "Access control sensors logged a door-held-open event at the 4th-floor server annex entrance after business hours. Security guards requested review of CCTV timestamp logs.",
+      "dateTime": "2026-12-21T14:40",
+      "system": "Physical Access Control AC-04",
+      "severity": "Low",
+      "evidence": "badge_event_ac04.log",
+      "status": "Reported",
+      "assignedTo": "Unassigned",
+      "investigationNotes": [],
+      "updatedAt": "2026-12-21T14:40:00.000Z",
+      "history": [
+        { "action": "Incident reported by Nikhil Joshi", "at": "2026-12-21T14:40:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1003",
+      "reporter": "Arjun Nair",
+      "email": "arjun.nair@company.com",
+      "title": "Expired TLS Certificate on Intranet Portal",
+      "category": "Network Security Issue",
+      "description": "Synthetic monitoring alerted that the internal HR analytics endpoint certificate expired overnight, displaying browser trust warnings to staff. Auto-renewal script has been repaired.",
+      "dateTime": "2026-12-21T09:15",
+      "system": "HR Analytics API Gateway",
+      "severity": "Low",
+      "evidence": "tls_renewal_log.txt",
+      "status": "Resolved",
+      "assignedTo": "Karan Patel (NetSec)",
+      "investigationNotes": [
+        { "text": "Certificate renewed with ACME cron verified for next 90-day rotation.", "author": "Karan Patel", "at": "2026-12-21T11:05:00.000Z" }
+      ],
+      "updatedAt": "2026-12-21T11:05:00.000Z",
+      "history": [
+        { "action": "Incident reported by Arjun Nair", "at": "2026-12-21T09:15:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-21T11:05:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1002",
+      "reporter": "Deepika Rao",
+      "email": "deepika.rao@company.com",
+      "title": "Blocked Spam Attachment with Fake Invoice",
+      "category": "Phishing Attack",
+      "description": "Email security gateway automatically quarantined an external invoice spam blast targeting support mailboxes before delivery. Verified zero user interaction and closed ticket.",
+      "dateTime": "2026-12-20T16:00",
+      "system": "Secure Email Gateway",
+      "severity": "Low",
+      "evidence": "seg_quarantine_id984.eml",
+      "status": "Closed",
+      "assignedTo": "Neha Sharma (Email Sec)",
+      "investigationNotes": [
+        { "text": "Confirmed blocked at perimeter; no user clicks or mailbox deliveries.", "author": "Neha Sharma", "at": "2026-12-20T17:10:00.000Z" }
+      ],
+      "updatedAt": "2026-12-20T17:10:00.000Z",
+      "history": [
+        { "action": "Incident reported by Deepika Rao", "at": "2026-12-20T16:00:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-20T16:40:00.000Z" },
+        { "action": "Status changed to Closed", "at": "2026-12-20T17:10:00.000Z" }
+      ]
+    },
+    {
+      "id": "INC-2026-1001",
+      "reporter": "Vikram Desai",
+      "email": "vikram.desai@company.com",
+      "title": "Personal USB Drive Policy Violation",
+      "category": "Other",
+      "description": "DLP agent alerted when a personal USB storage drive was inserted into a restricted lab terminal. Device was auto-blocked read-only with no files copied; user completed policy refresher.",
+      "dateTime": "2026-12-20T11:10",
+      "system": "Lab Terminal LT-04",
+      "severity": "Low",
+      "evidence": "dlp_usb_alert.png",
+      "status": "Closed",
+      "assignedTo": "Aarav Mehta (SOC L3)",
+      "investigationNotes": [
+        { "text": "No exfiltration detected; ticket closed after employee acknowledgment.", "author": "Aarav Mehta", "at": "2026-12-20T13:20:00.000Z" }
+      ],
+      "updatedAt": "2026-12-20T13:20:00.000Z",
+      "history": [
+        { "action": "Incident reported by Vikram Desai", "at": "2026-12-20T11:10:00.000Z" },
+        { "action": "Status changed to Resolved", "at": "2026-12-20T12:45:00.000Z" },
+        { "action": "Status changed to Closed", "at": "2026-12-20T13:20:00.000Z" }
+      ]
+    }
+  ]
+}
